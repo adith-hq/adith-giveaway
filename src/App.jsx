@@ -54,11 +54,11 @@ function Shell({ route, user, points, children }) {
     <div className="page">
       <div className="aurora"><i /><i /><i /></div><div className="stars" />
       <header className="top">
-        <a className="logo" href="#/"><span className="mark">A</span><span className="word">ADITH</span></a>
+        <a className="logo" href="#/"><svg width="40" height="40" viewBox="0 0 100 100" aria-label="ADITH logo"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#7c3aed"/><stop offset=".55" stopColor="#2563eb"/><stop offset="1" stopColor="#06b6d4"/></linearGradient></defs><path d="M50 8 L92 92 L74 92 L50 40 L26 92 L8 92 Z" fill="url(#lg)"/><rect x="34" y="66" width="32" height="8" rx="4" fill="url(#lg)"/><circle cx="50" cy="26" r="5" fill="#06b6d4"/></svg><span className="word">ADITH</span></a>
         <nav className="nav">
           {links.map(([r, l]) => <a key={r} href={'#' + r} className={route === r ? 'on' : ''}>{l}</a>)}
         </nav>
-        <span className="btn small" style={{ cursor: 'default' }}>⭐ {points} pts{user ? ` · ${user.name.split(' ')[0]}` : ''}</span>
+        <span className="btn small" style={{ cursor: 'default' }}>{points} pts{user ? ` · ${user.name.split(' ')[0]}` : ''}</span>
       </header>
       {children}
       <footer>
@@ -157,7 +157,7 @@ export default function App() {
     {msgBox}
     <section className="card">
       {user ? (<div style={{ textAlign: 'center' }}>
-        <h2>You are in, {user.name.split(' ')[0]} 🎉</h2>
+        <h2>You are in, {user.name.split(' ')[0]} </h2>
         <p className="mut">{user.email} — seat reserved for Sunday 10 January 2027, live online with the founders and guest speakers.</p>
         <div className="cta"><a className="btn pri" href="#/tasks">Earn points</a><a className="btn" href="#/play">Pick a card</a></div>
       </div>) : (
@@ -195,7 +195,7 @@ export default function App() {
         {deck.map((p, i) => (
           <button key={i} className={`pcard ${picked === i ? (p.kind === 'none' ? 'lost' : 'won') : ''} ${picked !== null && picked !== i ? 'dim' : ''}`}
             onClick={() => pickCard(i)} disabled={picked !== null}>
-            {picked === i ? <span>{p.kind === 'none' ? '😢' : '🎉'}<br />{p.label}</span> : <span className="back">A</span>}
+            {picked === i ? <span>{p.label}</span> : <span className="back">A</span>}
           </button>))}
       </div>
       <div className="cta">
@@ -211,7 +211,7 @@ export default function App() {
     <section className="card">
       {wins.length === 0 ? <p className="mut" style={{ textAlign: 'center' }}>No wins yet — your prizes will appear here. <a href="#/play" style={{ color: '#67e8f9' }}>Pick a card →</a></p>
         : <div className="wins" style={{ borderTop: 'none', marginTop: 0 }}>{wins.map((w, i) => (
-          <p key={i}>🎁 <b>{w.label}</b>{w.code ? <> — PIN: <code>{w.code}</code></> : ' — team will send it to you'} <span className="mut small">{new Date(w.at).toLocaleString()}</span></p>))}</div>}
+          <p key={i}><b>{w.label}</b>{w.code ? <> — PIN: <code>{w.code}</code></> : ' — team will send it to you'} <span className="mut small">{new Date(w.at).toLocaleString()}</span></p>))}</div>}
     </section>
     <section className="card rules"><h2>Rules</h2><ul>
       <li>One account per person. Duplicate or fake accounts lose their prizes.</li>
@@ -289,7 +289,7 @@ function AdminPage() {
 
   if (!authed) return (
     <div className="page"><div className="aurora"><i /><i /><i /></div><div className="stars" />
-      <header className="top"><a className="logo" href="/"><span className="mark">A</span><span className="word">ADITH</span></a></header>
+      <header className="top"><a className="logo" href="/"><svg width="40" height="40" viewBox="0 0 100 100" aria-label="ADITH logo"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#7c3aed"/><stop offset=".55" stopColor="#2563eb"/><stop offset="1" stopColor="#06b6d4"/></linearGradient></defs><path d="M50 8 L92 92 L74 92 L50 40 L26 92 L8 92 Z" fill="url(#lg)"/><rect x="34" y="66" width="32" height="8" rx="4" fill="url(#lg)"/><circle cx="50" cy="26" r="5" fill="#06b6d4"/></svg><span className="word">ADITH</span></a></header>
       <section className="card" style={{ maxWidth: 460, margin: '60px auto' }}>
         <h2>Team admin</h2>
         <p className="mut">Enter the admin password to manage airtime cards and prizes. Default is <code>adith-admin</code> — change it after first login.</p>
@@ -305,7 +305,7 @@ function AdminPage() {
   return (
     <div className="page"><div className="aurora"><i /><i /><i /></div><div className="stars" />
       <header className="top">
-        <a className="logo" href="/"><span className="mark">A</span><span className="word">ADITH ADMIN</span></a>
+        <a className="logo" href="/"><svg width="40" height="40" viewBox="0 0 100 100" aria-label="ADITH logo"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#7c3aed"/><stop offset=".55" stopColor="#2563eb"/><stop offset="1" stopColor="#06b6d4"/></linearGradient></defs><path d="M50 8 L92 92 L74 92 L50 40 L26 92 L8 92 Z" fill="url(#lg)"/><rect x="34" y="66" width="32" height="8" rx="4" fill="url(#lg)"/><circle cx="50" cy="26" r="5" fill="#06b6d4"/></svg><span className="word">ADITH ADMIN</span></a>
         <a className="btn small" href="/">← Giveaway site</a>
       </header>
       {msg && <p className="msg" role="status">{msg}</p>}
@@ -334,7 +334,7 @@ function AdminPage() {
       <section className="card">
         <h2>Waitlist & wins (this browser demo)</h2>
         <p className="mut">{user ? 'Latest waitlist join: ' + user.name + ' (' + user.email + ')' : 'No waitlist joins in this browser yet. Full list lives in Supabase once connected.'}</p>
-        {wins.length > 0 && <div className="wins">{wins.map((w, i) => <p key={i}>🎁 <b>{w.label}</b> <span className="mut small">{new Date(w.at).toLocaleString()}</span></p>)}</div>}
+        {wins.length > 0 && <div className="wins">{wins.map((w, i) => <p key={i}><b>{w.label}</b> <span className="mut small">{new Date(w.at).toLocaleString()}</span></p>)}</div>}
         <div className="form" style={{ marginTop: 18, maxWidth: 'none' }}>
           <input type="password" placeholder="New admin password" id="newpw" />
           <button className="btn" onClick={() => { const v = document.getElementById('newpw').value; if (v.length >= 6) { save('admin-pw', v); setMsg('Admin password changed.') } else setMsg('Password must be at least 6 characters.') }}>Change admin password</button>
