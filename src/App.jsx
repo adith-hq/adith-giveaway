@@ -54,7 +54,7 @@ function Shell({ route, user, points, children }) {
     <div className="page">
       <div className="aurora"><i /><i /><i /></div><div className="stars" />
       <header className="top">
-        <a className="logo" href="#/"><svg width="40" height="40" viewBox="0 0 100 100" aria-label="ADITH logo"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#7c3aed"/><stop offset=".55" stopColor="#2563eb"/><stop offset="1" stopColor="#06b6d4"/></linearGradient></defs><path d="M50 8 L92 92 L74 92 L50 40 L26 92 L8 92 Z" fill="url(#lg)"/><rect x="34" y="66" width="32" height="8" rx="4" fill="url(#lg)"/><circle cx="50" cy="26" r="5" fill="#06b6d4"/></svg><span className="word">ADITH</span></a>
+        <a className="logo" href="#/"><svg width="40" height="40" viewBox="0 0 100 100" aria-label="ADITH logo"><g stroke="#0d9488" strokeWidth="7" strokeLinecap="round" fill="none"><path d="M18 90 L50 12 L82 90"/><path d="M33 64 L67 64"/></g><g fill="#0f172a"><circle cx="50" cy="12" r="8"/><circle cx="18" cy="90" r="8"/><circle cx="82" cy="90" r="8"/><circle cx="50" cy="64" r="6" fill="#14b8a6"/></g></svg><span className="word">ADITH</span></a>
         <nav className="nav">
           {links.map(([r, l]) => <a key={r} href={'#' + r} className={route === r ? 'on' : ''}>{l}</a>)}
         </nav>
@@ -289,7 +289,7 @@ function AdminPage() {
 
   if (!authed) return (
     <div className="page"><div className="aurora"><i /><i /><i /></div><div className="stars" />
-      <header className="top"><a className="logo" href="/"><svg width="40" height="40" viewBox="0 0 100 100" aria-label="ADITH logo"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#7c3aed"/><stop offset=".55" stopColor="#2563eb"/><stop offset="1" stopColor="#06b6d4"/></linearGradient></defs><path d="M50 8 L92 92 L74 92 L50 40 L26 92 L8 92 Z" fill="url(#lg)"/><rect x="34" y="66" width="32" height="8" rx="4" fill="url(#lg)"/><circle cx="50" cy="26" r="5" fill="#06b6d4"/></svg><span className="word">ADITH</span></a></header>
+      <header className="top"><a className="logo" href="/"><svg width="40" height="40" viewBox="0 0 100 100" aria-label="ADITH logo"><g stroke="#0d9488" strokeWidth="7" strokeLinecap="round" fill="none"><path d="M18 90 L50 12 L82 90"/><path d="M33 64 L67 64"/></g><g fill="#0f172a"><circle cx="50" cy="12" r="8"/><circle cx="18" cy="90" r="8"/><circle cx="82" cy="90" r="8"/><circle cx="50" cy="64" r="6" fill="#14b8a6"/></g></svg><span className="word">ADITH</span></a></header>
       <section className="card" style={{ maxWidth: 460, margin: '60px auto' }}>
         <h2>Team admin</h2>
         <p className="mut">Enter the admin password to manage airtime cards and prizes. Default is <code>adith-admin</code> — change it after first login.</p>
@@ -305,7 +305,7 @@ function AdminPage() {
   return (
     <div className="page"><div className="aurora"><i /><i /><i /></div><div className="stars" />
       <header className="top">
-        <a className="logo" href="/"><svg width="40" height="40" viewBox="0 0 100 100" aria-label="ADITH logo"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#7c3aed"/><stop offset=".55" stopColor="#2563eb"/><stop offset="1" stopColor="#06b6d4"/></linearGradient></defs><path d="M50 8 L92 92 L74 92 L50 40 L26 92 L8 92 Z" fill="url(#lg)"/><rect x="34" y="66" width="32" height="8" rx="4" fill="url(#lg)"/><circle cx="50" cy="26" r="5" fill="#06b6d4"/></svg><span className="word">ADITH ADMIN</span></a>
+        <a className="logo" href="/"><svg width="40" height="40" viewBox="0 0 100 100" aria-label="ADITH logo"><g stroke="#0d9488" strokeWidth="7" strokeLinecap="round" fill="none"><path d="M18 90 L50 12 L82 90"/><path d="M33 64 L67 64"/></g><g fill="#0f172a"><circle cx="50" cy="12" r="8"/><circle cx="18" cy="90" r="8"/><circle cx="82" cy="90" r="8"/><circle cx="50" cy="64" r="6" fill="#14b8a6"/></g></svg><span className="word">ADITH ADMIN</span></a>
         <a className="btn small" href="/">← Giveaway site</a>
       </header>
       {msg && <p className="msg" role="status">{msg}</p>}
