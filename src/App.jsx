@@ -39,6 +39,21 @@ const SOCIALS = [
 const load = (k, d) => { try { const v = localStorage.getItem('adith-giveaway:' + k); return v ? JSON.parse(v) : d } catch { return d } }
 const save = (k, v) => localStorage.setItem('adith-giveaway:' + k, JSON.stringify(v))
 const shuffle = (a) => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1])
+
+// The existing ADITH mark: white A with blue orbit swoosh (from the supplied logo).
+function LogoMark({ height = 30 }) {
+  return (
+    <svg height={height} viewBox="340 100 830 450" role="img" aria-label="ADITH logo" style={{ display: 'block' }}>
+      <defs><linearGradient id="adith-swoosh" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stopColor="#0057FF" /><stop offset="1" stopColor="#35B6FF" />
+      </linearGradient></defs>
+      <path d="M771 120 L908 313 L835 339 L773 252 L665 401 L533 446 Z" fill="#FAFAFA" />
+      <path d="M370 527 C520 465 690 415 830 366 C990 310 1100 270 1128 232 C1148 205 1130 188 1060 187 C1000 186 930 195 884 207 C985 204 1078 206 1076 244 C1060 300 930 360 830 398 C740 432 686 480 633 527 Z" fill="url(#adith-swoosh)" />
+      <path d="M962 387 L1065 527 L946 527 L877 421 Z" fill="url(#adith-swoosh)" opacity="0.88" />
+    </svg>
+  )
+}
+
 const go = (r) => { location.hash = r; window.scrollTo({ top: 0 }) }
 
 function useCountdown() {
@@ -52,16 +67,18 @@ function Shell({ route, user, points, children }) {
   const links = [['/', 'Home'], ['/join', 'Join'], ['/tasks', 'Tasks'], ['/play', 'Play'], ['/winners', 'Winners']]
   return (
     <div className="page">
-      <div className="aurora"><i /><i /><i /></div><div className="stars" />
+      
       <header className="top">
-        <a className="logo" href="#/"><svg width="40" height="40" viewBox="0 0 100 100" aria-label="ADITH logo"><g stroke="#0d9488" strokeWidth="7" strokeLinecap="round" fill="none"><path d="M18 90 L50 12 L82 90"/><path d="M33 64 L67 64"/></g><g fill="#0f172a"><circle cx="50" cy="12" r="8"/><circle cx="18" cy="90" r="8"/><circle cx="82" cy="90" r="8"/><circle cx="50" cy="64" r="6" fill="#14b8a6"/></g></svg><span className="word">ADITH</span></a>
+        <a className="logo" href="#/"><LogoMark height={30} /><span className="word">ADITH</span></a>
         <nav className="nav">
           {links.map(([r, l]) => <a key={r} href={'#' + r} className={route === r ? 'on' : ''}>{l}</a>)}
         </nav>
-        <span className="btn small" style={{ cursor: 'default' }}>{points} pts{user ? ` · ${user.name.split(' ')[0]}` : ''}</span>
+        <span className="btn small pts"><b>{points}</b> pts{user ? ` · ${user.name.split(' ')[0]}` : ''}</span>
       </header>
       {children}
       <footer>
+        <div className="footlogo"><LogoMark height={40} /><span className="word">ADITH</span></div>
+        <p className="tagline">INNOVATE · BUILD · GROW</p>
         <div className="socials">{SOCIALS.map(([l, u]) => <a key={l} href={u} target="_blank" rel="noreferrer">{l}</a>)}</div>
         <p style={{ marginTop: 22 }}><b>ADITH</b> — Advancing Digital Innovation Through Human</p>
         <p>Sephry Tech · Sterling Technologies · Rizzbase — Built in Nigeria. For the world. · <a href="/admin">Team admin</a></p>
@@ -180,7 +197,7 @@ export default function App() {
         const isDone = done[t.daily ? `${t.id}:${today}` : t.id]
         return (<div className="task" key={t.id}>
           <div><b>{t.label}</b>{t.url && <span className="small"><a href={t.url} target="_blank" rel="noreferrer">{t.cta} ↗</a></span>}{t.hint && <span className="mut small">{t.hint}</span>}</div>
-          <button className="btn small" disabled={!!isDone} onClick={() => claimTask(t)}>{isDone ? 'Done ✓' : `+${t.points} pts`}</button>
+          <button className="btn small" disabled={!!isDone} onClick={() => claimTask(t)}>{isDone ? 'Done' : `+${t.points} pts`}</button>
         </div>)
       })}
     </div>
@@ -195,7 +212,7 @@ export default function App() {
         {deck.map((p, i) => (
           <button key={i} className={`pcard ${picked === i ? (p.kind === 'none' ? 'lost' : 'won') : ''} ${picked !== null && picked !== i ? 'dim' : ''}`}
             onClick={() => pickCard(i)} disabled={picked !== null}>
-            {picked === i ? <span>{p.label}</span> : <span className="back">A</span>}
+            {picked === i ? <span>{p.label}</span> : <span className="back"><LogoMark height={44} /></span>}
           </button>))}
       </div>
       <div className="cta">
@@ -209,7 +226,7 @@ export default function App() {
     <div className="pagehead"><p className="kicker">Winners & Rules</p><h1>Your <span className="grad">wins</span></h1></div>
     {msgBox}
     <section className="card">
-      {wins.length === 0 ? <p className="mut" style={{ textAlign: 'center' }}>No wins yet — your prizes will appear here. <a href="#/play" style={{ color: '#67e8f9' }}>Pick a card →</a></p>
+      {wins.length === 0 ? <p className="mut" style={{ textAlign: 'center' }}>No wins yet — your prizes will appear here. <a href="#/play" style={{ color: '#3DD6C3' }}>Pick a card →</a></p>
         : <div className="wins" style={{ borderTop: 'none', marginTop: 0 }}>{wins.map((w, i) => (
           <p key={i}><b>{w.label}</b>{w.code ? <> — PIN: <code>{w.code}</code></> : ' — team will send it to you'} <span className="mut small">{new Date(w.at).toLocaleString()}</span></p>))}</div>}
     </section>
@@ -230,7 +247,7 @@ export default function App() {
           <div className="cbox" key={l}><b>{String(v).padStart(2, '0')}</b><span>{l}</span></div>))}
       </div>
       <div className="cta">
-        <a className="btn pri" href="#/join">{user ? 'You are on the waitlist ✓' : 'Join the waitlist'}</a>
+        <a className="btn pri" href="#/join">{user ? 'You are on the waitlist' : 'Join the waitlist'}</a>
         <a className="btn" href="#/play">Pick a card</a>
         <button className="btn" onClick={signInWithAdith}>Sign in with ADITH</button>
       </div>
@@ -288,8 +305,8 @@ function AdminPage() {
   left.forEach(p => { byAmount[p.amount] = (byAmount[p.amount] || 0) + 1 })
 
   if (!authed) return (
-    <div className="page"><div className="aurora"><i /><i /><i /></div><div className="stars" />
-      <header className="top"><a className="logo" href="/"><svg width="40" height="40" viewBox="0 0 100 100" aria-label="ADITH logo"><g stroke="#0d9488" strokeWidth="7" strokeLinecap="round" fill="none"><path d="M18 90 L50 12 L82 90"/><path d="M33 64 L67 64"/></g><g fill="#0f172a"><circle cx="50" cy="12" r="8"/><circle cx="18" cy="90" r="8"/><circle cx="82" cy="90" r="8"/><circle cx="50" cy="64" r="6" fill="#14b8a6"/></g></svg><span className="word">ADITH</span></a></header>
+    <div className="page">
+      <header className="top"><a className="logo" href="/"><LogoMark height={30} /><span className="word">ADITH</span></a></header>
       <section className="card" style={{ maxWidth: 460, margin: '60px auto' }}>
         <h2>Team admin</h2>
         <p className="mut">Enter the admin password to manage airtime cards and prizes. Default is <code>adith-admin</code> — change it after first login.</p>
@@ -303,9 +320,9 @@ function AdminPage() {
   )
 
   return (
-    <div className="page"><div className="aurora"><i /><i /><i /></div><div className="stars" />
+    <div className="page">
       <header className="top">
-        <a className="logo" href="/"><svg width="40" height="40" viewBox="0 0 100 100" aria-label="ADITH logo"><g stroke="#0d9488" strokeWidth="7" strokeLinecap="round" fill="none"><path d="M18 90 L50 12 L82 90"/><path d="M33 64 L67 64"/></g><g fill="#0f172a"><circle cx="50" cy="12" r="8"/><circle cx="18" cy="90" r="8"/><circle cx="82" cy="90" r="8"/><circle cx="50" cy="64" r="6" fill="#14b8a6"/></g></svg><span className="word">ADITH ADMIN</span></a>
+        <a className="logo" href="/"><LogoMark height={30} /><span className="word">ADITH ADMIN</span></a>
         <a className="btn small" href="/">← Giveaway site</a>
       </header>
       {msg && <p className="msg" role="status">{msg}</p>}
