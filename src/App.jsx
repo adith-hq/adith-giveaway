@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 
-const LAUNCH = new Date('2027-01-02T12:00:00+01:00')
+const LAUNCH = new Date('2027-01-10T12:00:00+01:00')
 const PICK_COST = 50
 
 const TASKS = [
@@ -152,13 +152,13 @@ export default function App() {
 
   let body
   if (route === '/join') body = (<>
-    <div className="pagehead"><p className="kicker">Launch Waitlist</p><h1>Your seat for <span className="grad">2 January</span></h1>
+    <div className="pagehead"><p className="kicker">Launch Waitlist</p><h1>Your seat for <span className="grad">10 January</span></h1>
       <p className="sub">Join the waitlist to reserve your place at the ADITH launch livestream — and unlock the giveaway.</p></div>
     {msgBox}
     <section className="card">
       {user ? (<div style={{ textAlign: 'center' }}>
         <h2>You are in, {user.name.split(' ')[0]} 🎉</h2>
-        <p className="mut">{user.email} — seat reserved for Saturday 2 January 2027, live online with the founders and guest speakers.</p>
+        <p className="mut">{user.email} — seat reserved for Sunday 10 January 2027, live online with the founders and guest speakers.</p>
         <div className="cta"><a className="btn pri" href="#/tasks">Earn points</a><a className="btn" href="#/play">Pick a card</a></div>
       </div>) : (
         <form onSubmit={joinWaitlist} className="form">
@@ -217,14 +217,14 @@ export default function App() {
       <li>One account per person. Duplicate or fake accounts lose their prizes.</li>
       <li>Airtime PINs are loaded by the ADITH team into the prize pool — when you win one, it is yours alone.</li>
       <li>ADITH will <b>never</b> ask you to pay anything to claim a prize. Anyone asking for payment is a scammer.</li>
-      <li>Biggest prizes drop during the live launch on 2 January 2027 — be present to win them.</li>
+      <li>Biggest prizes drop during the live launch on 10 January 2027 — be present to win them.</li>
     </ul></section>
   </>)
   else body = (<>
     <section className="hero">
       <p className="kicker">Official Launch Giveaway</p>
       <h1>We are officially <span className="grad">opening</span> —<br />and giving back.</h1>
-      <p className="sub">ADITH declares itself open live online on <b>Saturday 2 January 2027</b>. Join the waitlist, complete tasks, earn points and pick a card to win airtime and more. Founders, guest speakers and you — live.</p>
+      <p className="sub">ADITH declares itself open live online on <b>Sunday 10 January 2027</b>. Join the waitlist, complete tasks, earn points and pick a card to win airtime and more. Founders, guest speakers and you — live.</p>
       <div className="count">
         {[['Days', cd.days], ['Hours', cd.hours], ['Mins', cd.mins], ['Secs', cd.secs]].map(([l, v]) => (
           <div className="cbox" key={l}><b>{String(v).padStart(2, '0')}</b><span>{l}</span></div>))}
